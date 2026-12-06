@@ -130,7 +130,7 @@ Open `http://127.0.0.1:8000` in your browser.
 3. This automatically:
    - Creates the **BuildLedger Pro** custom icon shortcut on the Desktop.
    - Registers the **BuildLedger Pro Nightly Backup** task in Windows Task Scheduler (`11:55 PM` daily via `backup-silent.vbs`).
-4. Double-clicking **BuildLedger Pro** on the Desktop opens the app in a clean standalone Desktop App window (no address bar/tabs), runs a daily backup safety check (`--if-missing-today`), and **automatically shuts down the local server when the user closes (`X`) the window**.
+4. Double-clicking **BuildLedger Pro** on the Desktop opens the app in a clean standalone Desktop App window (no address bar/tabs), runs a daily backup safety check on launch, and **automatically stops the local server + creates a fresh post-session SQLite backup when the user closes (`X`) the window**.
 
 ### Manual Backup & Scheduler Commands
 ```bash

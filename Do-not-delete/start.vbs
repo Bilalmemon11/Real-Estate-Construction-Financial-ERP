@@ -2,7 +2,7 @@
 ' 1. Starts Laravel server silently on 127.0.0.1:8000 (no black CMD window)
 ' 2. Ensures today's SQLite backup exists (--if-missing-today)
 ' 3. Opens BuildLedger Pro in a clean Edge/Chrome App Window (no URL bar / tabs)
-' 4. Automatically stops the Laravel server when the user closes the window (X)
+' 4. Automatically stops the Laravel server and creates a post-session SQLite backup on close (X)
 
 Option Explicit
 
@@ -73,6 +73,9 @@ If browserExe <> "" Then
     If startedServerByMe Then
         StopLaravelServer
     End If
+
+    ' 7. Run a quick silent post-session SQLite backup so all new entries are safely saved
+    shell.Run """" & phpExe & """ artisan db:backup --keep=30", 0, True
 Else
     ' Fallback: if neither Edge nor Chrome is installed, open default browser
     shell.Run appUrl, 1, False
