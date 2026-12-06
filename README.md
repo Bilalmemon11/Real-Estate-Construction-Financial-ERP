@@ -45,8 +45,11 @@ Designed for builders, developers, and real estate firms managing multiple activ
 - Scheduled via Laravel's native scheduler (`routes/console.php`) to run every night at **11:55 PM (`Asia/Karachi`)**, retaining the latest **30 daily backups** automatically.
 - Startup safety check (`--if-missing-today`) guarantees a daily backup even if the laptop is powered off at night.
 
-### 7. One-Click Silent Windows Client Launcher (`Do-not-delete/`)
-- Includes `start.vbs`, `start.bat`, `stop.bat`, custom `buildledger.ico`, and `install-client-desktop-shortcut.bat` so non-technical clients can double-click a Desktop icon to launch the server, backup scheduler, and browser silently with zero terminal windows.
+### 7. Desktop App Mode Launcher & Auto-Stop (`Do-not-delete/`)
+- Includes `start.vbs`, `start.bat`, `stop.bat`, `backup-silent.vbs`, custom `buildledger.ico`, and `install-client-desktop-shortcut.bat`.
+- Double-clicking the Desktop icon opens BuildLedger Pro in a clean **Microsoft Edge / Google Chrome App Window** (no URL bar or browser tabs) silently with zero terminal windows.
+- Closing the application window (`X`) **automatically stops** the local Laravel server.
+- Running `install-client-desktop-shortcut.bat` once on the client's laptop creates the Desktop icon and registers the **11:55 PM daily Windows Task Scheduler backup**.
 
 ---
 
@@ -122,9 +125,12 @@ Open `http://127.0.0.1:8000` in your browser.
 
 ## Client Laptop Deployment (Windows)
 
-1. Copy the configured project folder (with `vendor/` and `database/database.sqlite`) to the client's Windows laptop (with XAMPP/PHP installed).
+1. Clone or copy the project folder onto the client's Windows laptop (with XAMPP/PHP installed) and complete the 1-time setup (`composer install`, `.env`, `php artisan key:generate`, `database/database.sqlite`, `php artisan migrate`).
 2. Open the **`Do-not-delete`** folder and double-click **`install-client-desktop-shortcut.bat`** once.
-3. A **BuildLedger Pro** icon will be created on the Desktop. Double-clicking it silently starts the Laravel server + nightly backup scheduler and opens the dashboard directly in the browser.
+3. This automatically:
+   - Creates the **BuildLedger Pro** custom icon shortcut on the Desktop.
+   - Registers the **BuildLedger Pro Nightly Backup** task in Windows Task Scheduler (`11:55 PM` daily via `backup-silent.vbs`).
+4. Double-clicking **BuildLedger Pro** on the Desktop opens the app in a clean standalone Desktop App window (no address bar/tabs), runs a daily backup safety check (`--if-missing-today`), and **automatically shuts down the local server when the user closes (`X`) the window**.
 
 ### Manual Backup & Scheduler Commands
 ```bash
